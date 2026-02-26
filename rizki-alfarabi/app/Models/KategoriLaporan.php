@@ -1,0 +1,21 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+class KategoriLaporan extends Model
+{
+    protected $table = 'kategori_laporans';
+
+    protected $fillable = [
+        'nama_kategori',
+        'deskripsi'
+    ];
+
+    public function laporans(): HasMany
+    {
+        return $this->hasMany(Laporan::class, 'kategori_id');
+    }
+}
